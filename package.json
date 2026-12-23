@@ -16,7 +16,12 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run --dir src",
+    "format:check": "node scripts/format.mjs",
+    "check:quick": "node scripts/ci.mjs quick",
+    "ci:push": "node scripts/ci.mjs push",
+    "ci:full": "node scripts/ci.mjs full",
+    "hooks:install": "git config --local core.hooksPath .githooks"
   },
   "dependencies": {
     "@fontsource/ma-shan-zheng": "^5.3.2",

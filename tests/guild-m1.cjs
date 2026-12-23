@@ -6,7 +6,7 @@ const path = require('node:path')
 const { chromium } = require('playwright')
 
 const base = 'https://m1.test/'
-const root = path.resolve('dist')
+const root = path.resolve(process.env.GUILD_DIST || 'dist')
 const out = path.resolve(process.env.GUILD_OUTPUT || 'outputs/guild-m1')
 const key = 'data-kingdom.v1'
 const problems = []
@@ -252,7 +252,7 @@ async function main() {
   } catch (error) {
     for (const context of browser.contexts()) for (const p of context.pages()) {
       console.error(p.url(),problems)
-      await p.screenshot({path:'tmp/guild-m1-error.png',fullPage:true})
+      await p.screenshot({path:path.join(out,'failure.png'),fullPage:true})
     }
     throw error
   } finally {

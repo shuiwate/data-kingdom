@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   // Vite replaces these generated assets during the browser acceptance builds.
-  globalIgnores(['dist', 'tmp/guild-*-dist/**']),
+  globalIgnores(['dist', 'tmp/**', 'outputs/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],

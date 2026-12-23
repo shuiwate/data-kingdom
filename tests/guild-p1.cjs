@@ -5,7 +5,7 @@ const path=require('node:path')
 const http=require('node:http')
 const {gzipSync}=require('node:zlib')
 const assert=require('node:assert/strict')
-const dist=path.resolve('tmp/guild-p1-dist')
+const dist=path.resolve(process.env.GUILD_DIST || 'tmp/guild-p1-dist')
 const out=path.resolve(process.env.GUILD_OUTPUT || 'outputs/guild-p1')
 const urlKey='data-kingdom.v1'
 const options=process.argv.slice(2)
@@ -686,7 +686,7 @@ async function main(){
   }catch(error){
     for(const ctx of browser?.contexts()||[])for(const p of ctx.pages()){
       console.error(p.url(), (await read(p,'body')).slice(-340))
-      await p.screenshot({path:'tmp/guild-p1-error.png',fullPage:true})
+      await p.screenshot({path:path.join(out,'failure.png'),fullPage:true})
     }
     throw error
   }finally{await browser?.close();server.close()}

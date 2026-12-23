@@ -17,3 +17,7 @@ Deploy all files in `dist/` together. The browser runs sql.js in a worker and cr
 Progress stays in the browser under `data-kingdom.v1`. Keep the same browser, profile, host and port to continue an existing game. For offline play, keep the HTML at its original path. File storage depends on browser policy.
 
 The design specifications in `docs/` are fixtures for the visual checks. Install Chrome to run the browser checks. The project lockfile includes Playwright for browser tests and sharp for exporting existing game art. Run `npm run test:m0:browser` after `npm run check:m0` and `npm run test:m1:browser` after `npm run build`.
+
+## M2 continuous integration
+
+See [M2 CI and acceptance](docs/M2-CI.md) for setup, checks, evidence and rollback. Run npm run hooks:install once per clone and npm run ci:full on a clean candidate. The workflow never publishes a release.

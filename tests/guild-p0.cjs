@@ -578,7 +578,7 @@ async function mobile() {
 }
 
 async function main() {
-  browser=await chromium.launch({downloadsPath:path.resolve('tmp/guild-downloads'),channel:process.env.GUILD_BROWSER || 'chrome',headless:true})
+  browser=await chromium.launch({downloadsPath:path.join(out,'downloads'),channel:process.env.GUILD_BROWSER || 'chrome',headless:true})
   try {
     const stages=process.argv.slice(2)
     const test = name => !stages.length || stages.includes(name)
@@ -594,7 +594,7 @@ async function main() {
   } catch(e) {
     for (const ctx of browser.contexts()) for (const p of ctx.pages()) {
       console.error(p.url(), (await p.locator('body').innerText()).slice(-550))
-      await p.screenshot({path:'tmp/guild-error.png',fullPage:true})
+      await p.screenshot({path:path.join(out,'failure.png'),fullPage:true})
     }
     throw e
   } finally { await browser.close() }

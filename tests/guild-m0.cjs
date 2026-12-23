@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { chromium } = require('playwright')
 
-const dist = path.resolve('tmp/guild-m0-dist')
+const dist = path.resolve(process.env.GUILD_DIST || 'tmp/guild-m0-dist')
 const site = 'https://m0.test/'
 const key = 'data-kingdom.v1'
 
@@ -122,6 +122,13 @@ async function main() {
   const browser = await chromium.launch({ channel:process.env.GUILD_BROWSER || 'chrome', headless:true })
   try {
     await check(await browser.newPage({ viewport: {width: 1440, height: 900}, reducedMotion: 'no-preference' }))
+  } catch (error) {
+    const out = process.env.GUILD_OUTPUT || 'tmp'
+    fs.mkdirSync(out, {recursive:true})
+    for (const ctx of browser.contexts()) for (const p of ctx.pages()) {
+      await p.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(console.error)
+    }
+    throw error
   } finally {
     await browser.close()
   }
