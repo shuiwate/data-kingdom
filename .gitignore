@@ -8,3 +8,47 @@ Thumbs.db
 .idea/
 tmp/
 outputs/
+
+# Local environment, registry credentials and private keys
+.env
+.env.*
+.envrc
+.npmrc
+.netrc
+_netrc
+.ssh/
+.aws/
+.secrets/
+secrets/
+secrets.json
+credentials*.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+
+# Editor, tool and browser test artifacts
+.vscode/
+.cache/
+.npm/
+.vite/
+.vite-temp/
+.vitest/
+.eslintcache
+.nyc_output/
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.auth/
+*.bak
+*.zip
+
+# Local recovery copies
+/git-backups/
+*.bundle
