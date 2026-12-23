@@ -197,8 +197,103 @@ async function evidence(browser) {
   console.log('Passed diagnostics, missing slot, evidence, row limit, reset and replay')
 }
 
+async function longLines(browser,width,height) {
+  const p = await open(browser,width,height,'#/guild/trial/1')
+  const sql = 'SELECT name FROM villagers WHERE rank >= 1 ORDER BY rank DESC, name ASC, id ASC'
+  await ready(p)
+  await write(p,sql)
+  const area = editor(p)
+  const box = p.locator('.g-textbox')
+  const offsets = {}
+  for (const step of ['start','middle','end','selection','multiline']) {
+    if (step==='multiline') await write(p,'\n'.repeat(12)+sql)
+    if (step==='start') {
+      await area.press('Home')
+      await area.evaluate(el=>{el.scrollLeft=0})
+    } else if (step==='middle') await area.evaluate(el=>{el.scrollLeft=(el.scrollWidth-el.clientWidth)/2})
+    else await area.press(({end:'End',selection:'Shift+Home',multiline:'Control+End'})[step])
+    await p.waitForFunction(()=>{
+      const el=document.querySelector('textarea')
+      const pre=document.querySelector('.g-source-mark')
+      const lines=document.querySelector('.g-lines')
+      if (!pre) return false
+      const shift=new DOMMatrix(getComputedStyle(pre).transform)
+      return shift.m41===-el.scrollLeft && shift.m42===-el.scrollTop &&
+        new DOMMatrix(getComputedStyle(lines).transform).m42===-el.scrollTop
+    })
+    const metrics = await box.evaluate(el=>{
+      const a=el.querySelector('textarea')
+      const pre=el.querySelector('.g-source-mark')
+      const divider=el.querySelector('.g-lines span').getBoundingClientRect().right
+      const row=el.querySelector('.g-lines .active span')
+      return {left:a.scrollLeft,top:a.scrollTop,selection:a.value.slice(a.selectionStart,a.selectionEnd),
+        row:row.textContent, gap:a.getBoundingClientRect().left-divider,
+        clipped:pre.parentElement.getBoundingClientRect().left>=divider &&
+          ['clip','hidden'].includes(getComputedStyle(pre.parentElement).overflowX),
+        aligned:getComputedStyle(a).paddingLeft===getComputedStyle(pre).paddingLeft &&
+          getComputedStyle(a).lineHeight===getComputedStyle(row).lineHeight}
+    })
+    await box.screenshot({path:path.join(shots,'gutter-'+width+'-'+step+'.png')})
+    assert.equal(metrics.gap,0)
+    assert.ok(metrics.clipped && metrics.aligned)
+    assert.equal(metrics.row,step==='multiline'?'13':'1')
+    if (step==='selection') assert.equal(metrics.selection,sql)
+    if (step==='multiline') assert.ok(metrics.top>0 && metrics.left>0)
+    offsets[step]=metrics.left
+    if (step==='end'||step==='multiline') {
+      const input=await area.inputValue()
+      await button(p,'Test').click()
+      await p.getByRole('table',{name:/Actual result, 5 rows, 1 column/}).waitFor()
+      assert.equal(await area.inputValue(),input)
+      if (width<=760) await button(p,'Mirror').click()
+      await area.focus()
+    }
+  }
+  assert.ok(offsets.start===0 && offsets.middle>0 && offsets.end>offsets.middle,JSON.stringify(offsets))
+  checks.push({longLines:width,offsets,rows:5})
+  await p.context().close()
+}
+
+async function timeouts(browser) {
+  const p=await open(browser,360,800,'#/guild/trial/1')
+  await ready(p)
+  for (const [kind,sql] of [
+    ['recursive','WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i < 100000000) SELECT sum(i) AS name FROM seq'],
+    ['join','SELECT count(*) FROM villagers v'+Array.from({length:13},(_,i)=>' CROSS JOIN villagers v'+i).join('')],
+  ]) {
+    await write(p,sql)
+    const before=(await save(p)).drafts[0]
+    await button(p,'Cast').click()
+    await p.locator('[data-explanation=QUERY_TIMEOUT]').waitFor()
+    const panel=p.locator('.g-problem')
+    const message=await panel.innerText()
+    assert.match(message,/Mana Overload.*No failure recorded/)
+    assert.match(message,/Your draft is safe/)
+    assert.equal(await panel.locator('p').count(),3)
+    assert.match(message,/timed out. No grade or failed attempt/)
+    assert.equal(/JOIN/i.test(message),kind==='join')
+    assert.equal(/recursion/i.test(message),kind==='recursive')
+    await p.waitForFunction(()=>document.querySelector('.g-problem p:last-of-type').getBoundingClientRect().bottom<=document.querySelector('.g-actions').getBoundingClientRect().top)
+    await shot(p,'timeout-'+kind)
+    assert.deepEqual((await save(p)).drafts[0],before)
+    assert.equal((await save(p)).best[0],0)
+    await button(p,'Reload and check').click()
+    await ready(p)
+    assert.equal(await editor(p).inputValue(),sql)
+    await write(p,first)
+    await button(p,'Test').click()
+    await p.getByRole('table',{name:/Actual result, 5 rows, 1 column/}).waitFor()
+    assert.equal((await save(p)).drafts[0].fails,before.fails)
+    checks.push({timeout:kind,draftPreserved:true,failedAttempts:before.fails,retryRows:5})
+  }
+  await p.context().close()
+}
+
 async function run(browser) {
   try {
+    await longLines(browser,1440,900)
+    await longLines(browser,360,800)
+    await timeouts(browser)
     for (const [w,h] of [[1440,900],[1024,768],[320,640],[360,800],[390,844],[430,932],[667,375]]) {
       await journey(browser,w,h)
     }

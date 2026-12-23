@@ -33,4 +33,21 @@ describe('Trial 01 · evidence and next steps', () => {
     expect(diagnosis(0,c,{code:'TIMEOUT',message:'Engine failed to load'})).toBe('ENGINE_START_FAILED')
     expect(diagnosis(0,c,{code:'TIMEOUT',message:'Query timed out'})).toBe('QUERY_TIMEOUT')
   })
+
+  it.each([
+    ["SELECT 'JOIN', 'WITH RECURSIVE' FROM villagers", false, false],
+    ['with\nrecursive seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i<10) SELECT sum(i) FROM seq', true, false],
+    ['SELECT a.id FROM villagers a JOIN crystals b ON a.id=b.owner', false, true],
+    ['WITH RECURSIVE seq(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM seq WHERE i<10) SELECT i FROM seq JOIN villagers ON id=i', true, true],
+  ])('limits timeout advice to relevant clauses in %s', (input, recursive, joined) => {
+    const compiled = compile(input, 4)
+    expect(compiled.problem).toBeUndefined()
+    const [title, story, fact, next] = explain(4, 'QUERY_TIMEOUT', undefined, undefined, compiled)
+    expect(title).toBe('Mana Overload')
+    expect(story).toContain('stopped')
+    expect(fact).toContain('No grade or failed attempt')
+    expect(next.includes('recursion')).toBe(recursive)
+    expect(/join/i.test(next)).toBe(joined)
+    expect(next).toMatch(/Reduce .*Test again/)
+  })
 })

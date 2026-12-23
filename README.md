@@ -10,7 +10,9 @@ Progress is saved in this browser under `data-kingdom.v1`. The public site, a lo
 
 ## Local development
 
-Use Node.js 24 and npm 11. Run `npm ci`, then `npm run dev`. Open the local address printed by Vite. The game opens at `#/guild`. Direct links such as `#/guild/map/1` and `#/guild/trial/1` also work.
+Use Node.js 24.13.0 and npm 11.6.2. Run `npm ci`, then `npm run dev`. Open the local address printed by Vite. The game opens at `#/guild`. Direct links such as `#/guild/map/1` and `#/guild/trial/1` also work.
+
+Builds check the tool versions and LF line endings. If an older Windows checkout still has CRLF files, keep any local changes safe and use a fresh clone. See [M2 CI](docs/M2-CI.md) for the reproducibility checks.
 
 | Command | Result |
 | --- | --- |

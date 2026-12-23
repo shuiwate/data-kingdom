@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { closeSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
+import { checkBuild, npmVersion } from './check-build.mjs'
 
 const mode = process.argv[2]
 if (!['quick', 'push', 'full'].includes(mode) || !process.env.npm_execpath) throw Error('Use npm run check:quick, ci:push or ci:full')
@@ -18,7 +19,7 @@ const results = join(dir, 'reports')
 mkdirSync(results)
 const summary = {
   mode, sha, source: quick ? 'working-tree' : env.PR_HEAD_SHA || sha, base: env.BASE_SHA || null,
-  started: new Date().toISOString(), node: process.version, platform: process.platform,
+  started: new Date().toISOString(), node: process.version, npm: npmVersion, platform: process.platform, arch: process.arch,
   lock: createHash('sha256').update(readFileSync('package-lock.json')).digest('hex'),
   status: 'running', steps: [],
 }
@@ -65,8 +66,17 @@ function needsBrowser() {
   }
 }
 
+function manifest(root) {
+  const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+  if (!files.length) throw Error('Empty build at ' + root)
+  return files.map(f => {
+    const file = join(f.parentPath, f.name)
+    return createHash('sha256').update(readFileSync(file)).digest('hex') + '  ' + file.slice(root.length + 1).replaceAll('\\', '/')
+  }).sort().join('\n') + '\n'
+}
+
 try {
-  if (process.versions.node.split('.')[0] !== '24') throw Error('Node 24 required')
+  checkBuild()
   if (!quick) {
     if (!clean() || (env.GITHUB_SHA && env.GITHUB_SHA !== sha)) throw Error('Expected clean checkout of requested SHA')
     summary.browser = needsBrowser()
@@ -82,12 +92,15 @@ try {
     step('integration', ['npm', 'run', 'test:guild'])
     step('regression', ['tests/guild-design.mjs'])
     step('build', ['npm', 'run', 'build', '--', '--outDir', dist])
-    const artifacts = readdirSync(dist, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
-    const hashes = artifacts.map(f => {
-      const file = join(f.parentPath, f.name)
-      return createHash('sha256').update(readFileSync(file)).digest('hex') + '  ' + file.slice(dist.length + 1).replaceAll('\\', '/')
-    })
-    writeFileSync(join(results, 'build.sha256'), hashes.sort().join('\n') + '\n')
+    const hashes = manifest(dist)
+    writeFileSync(join(results, 'build.sha256'), hashes)
+    summary.manifestSha256 = createHash('sha256').update(hashes).digest('hex')
+    const repeat = resolve(dir, 'repeat')
+    step('rebuild', ['npm', 'run', 'build', '--', '--outDir', repeat])
+    const rebuilt = manifest(repeat)
+    writeFileSync(join(results, 'rebuild.sha256'), rebuilt)
+    if (rebuilt !== hashes) throw Error('Non-reproducible build. Compare build.sha256 and rebuild.sha256')
+    summary.reproducible = true
     if (summary.browser) {
       for (const suite of ['m2', 'm0', 'm1', 'p0', 'p1']) {
         const out = resolve(results, suite)

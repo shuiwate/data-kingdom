@@ -19,7 +19,7 @@ export const feedback = {
   AMBIGUOUS_COLUMN: ['Ambiguous Column', 'Two names answer the same call.', 'More than one table has a column with this name.', 'Use the table name to identify the column, as in villagers.id.'],
   AGGREGATE_GROUP_MISMATCH: ['Unbound Stars', 'Power from different keepers has pooled together.', 'SUM combines all owners into one total.', 'Add GROUP BY owner after FROM for one row per keeper.'],
   RESULT_LIMIT: ['Too Many Rows', 'The roster has overflowed the scroll.', 'The result exceeds 200 rows. No partial result was graded.', 'Check your source tables and filters. Use LIMIT for a smaller preview.'],
-  QUERY_TIMEOUT: ['Mana Overload', 'The spell has stopped.', 'The query timed out. No grade or failed attempt was recorded.', 'Check the join conditions, validate again and recast when ready.'],
+  QUERY_TIMEOUT: ['Mana Overload', 'The spell has stopped. Your draft is safe.', 'The query timed out. No grade or failed attempt was recorded.', 'Try a smaller query, then test again.'],
   ENGINE_START_FAILED: ['Sleeping Mirror', 'The Mirror has not awakened.', 'The local SQL engine did not load. Nothing was graded.', 'Keep this tab open. Retry loading and check your draft again.'],
   DUPLICATE_PRIMARY_KEY: ['Duplicate Key', 'Another crystal bears that number.', 'Each crystals.id primary key must be unique.', 'Check the existing IDs and correct the id in VALUES.'],
   RESULT_MISMATCH: ['Spell Mismatch', 'Your spell revealed a different result.', 'The statement ran but missed the target.', 'Check the main spell and columns, then compare rows and sort order.'],
@@ -29,8 +29,15 @@ export const feedback = {
 export type Explanation = readonly [title: string, story: string, fact: string, next: string]
 
 // Keep the original engine/statistics keys. Specialize only when this run supplies evidence.
-export function explain(id: number, code: keyof typeof feedback, issue?: Problem, value?: Verdict): Explanation {
+export function explain(id: number, code: keyof typeof feedback, issue?: Problem, value?: Verdict, compiled?: Compiled): Explanation {
   const standard = feedback[code]
+  if (code === 'QUERY_TIMEOUT' && compiled) {
+    const steps = ['Reduce the number of rows to process.']
+    if (/^WITH\s+RECURSIVE\b/i.test(compiled.sql)) steps.push('Check when the recursion stops.')
+    if (compiled.keys.includes('JOIN')) steps.push('Check how the JOIN matches rows.')
+    steps.push('Test again before casting.')
+    return [standard[0], standard[1], standard[2], steps.join(' ')]
+  }
   if (id !== 0) return standard
   if (code === 'UNKNOWN_IDENTIFIER' && issue) {
     const name = issue.message.match(/no such (?:table|column): (.+)$/i)?.[1]

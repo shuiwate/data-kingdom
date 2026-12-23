@@ -296,7 +296,7 @@ export default function Trial({ id }: { id: number }) {
   const list=slots(input,parts,compiled,valid,issue,[!!backup||!!value?.pass,countOK||!!value?.pass,confirmed||!!value?.pass])
   const link={parts,list,selected,caret,mark,jump}
   const code=diagnosis(id,compiled,issue,value??probe)
-  const detail = code && explain(id, code, issue, value ?? probe)
+  const detail = code && explain(id, code, issue, value ?? probe, compiled)
   const ghost= !parts.some(p=>p.depth>0) && parts.length &&
     (code==='MISSING_REQUIRED_CLAUSE'?'FROM':
       (code==='DELETE_WITHOUT_WHERE'||code==='UPDATE_WITHOUT_WHERE')?'WHERE':undefined) || undefined
@@ -454,24 +454,24 @@ export default function Trial({ id }: { id: number }) {
       saveBackup({total:v.total, revision, url})
     })
   }
-  // A fixed phone action bar can submit while the response is below the viewport.
-  // Reveal only explicit actions, never an automatic check during typing.
   function revealFeedback() {
-    if (id !== 0 || !matchMedia(narrow).matches) return
-    requestAnimationFrame(() => {
-      const panel = echo.current
-      if (!panel) return
-      panel.focus({ preventScroll: true })
-      panel.scrollIntoView({ block: 'start' })
-    })
+    const panel = echo.current
+    if (!panel) return
+    panel.focus({ preventScroll: true })
+    panel.scrollIntoView({ block: 'start' })
   }
+  // Wait for the submitted result to replace the shorter Mirror panel before
+  // scrolling above the fixed action bar. Automatic probes never set value.
+  useLayoutEffect(() => {
+    if (!value || value.pass || !matchMedia(narrow).matches) return
+    if (id === 0 || value.issue?.code === 'TIMEOUT') revealFeedback()
+  }, [id, value])
   function finish(v: Verdict) {
     if (!v.pass) {
       lock.current = false
       start('')
       set(v)
       setTab(v.issue ? 2 : 1)
-      revealFeedback()
       if(v.pass===false||v.issue) scene.current?.reject(v.issue?.code==='TIMEOUT')
       else cue('trial')
     }
@@ -721,7 +721,7 @@ export default function Trial({ id }: { id: number }) {
                 ) : issue ? (
                   <button className="g-gold" onClick={() => {
                     viewIssue()
-                    if (id === 0 && matchMedia(narrow).matches) revealFeedback()
+                    if (id === 0 && matchMedia(narrow).matches) requestAnimationFrame(revealFeedback)
                     else locate()
                   }}>Find issue</button>
                 ) : (

@@ -1,2 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.wasm binary
 .githooks/* text eol=lf
 .github/workflows/*.yml text eol=lf
