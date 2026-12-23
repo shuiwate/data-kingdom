@@ -296,7 +296,7 @@ export default function Trial({ id }: { id: number }) {
   const list=slots(input,parts,compiled,valid,issue,[!!backup||!!value?.pass,countOK||!!value?.pass,confirmed||!!value?.pass])
   const link={parts,list,selected,caret,mark,jump}
   const code=diagnosis(id,compiled,issue,value??probe)
-  const detail = code && explain(id, code, issue, value ?? probe)
+  const detail = code && explain(id, code, issue, value ?? probe, compiled)
   const ghost= !parts.some(p=>p.depth>0) && parts.length &&
     (code==='MISSING_REQUIRED_CLAUSE'?'FROM':
       (code==='DELETE_WITHOUT_WHERE'||code==='UPDATE_WITHOUT_WHERE')?'WHERE':undefined) || undefined

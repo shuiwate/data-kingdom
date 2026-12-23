@@ -20,7 +20,8 @@
 .g-seal-dialog .g-slot-list {width:100%}
 .g-textbox {min-width:0}
 .guild .g-source-mark, .guild .g-textbox textarea {
-  margin:0; padding:12px 16px 12px 62px; border:0; font:var(--g-font-code);
+  /* Reserve the focus outline outside the scrollable text and caret. */
+  margin:0; padding:8px 12px; border:4px solid transparent; font:var(--g-font-code);
   font-variant-ligatures:none; letter-spacing:0; tab-size:2; white-space:pre;
 }
 .guild .g-source-mark {
@@ -51,7 +52,7 @@
   .g-script {grid-template-columns:minmax(0,1fr) 144px}
 }
 @media(max-width:760px) {
-  .guild .g-source-mark, .guild .g-textbox textarea {padding-left:44px}
+  .guild .g-source-mark, .guild .g-textbox textarea {padding-left:5px}
   .g-script {display:block;position:relative}
   .g-script .g-circle {padding:0 12px;text-align:left}
   .g-script .g-slot-toggle {text-align:left}

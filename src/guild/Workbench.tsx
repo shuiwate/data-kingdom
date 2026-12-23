@@ -69,7 +69,7 @@ export function Editor({
     if(!ctx||!lines[y]) return
     const style=getComputedStyle(el)
     ctx.font=style.font
-    const x=e.clientX-el.getBoundingClientRect().left-parseFloat(style.paddingLeft)+el.scrollLeft
+    const x=e.clientX-el.getBoundingClientRect().left-el.clientLeft-parseFloat(style.paddingLeft)+el.scrollLeft
     let lo=0,hi=lines[y].length
     while(lo<hi){
       const mid=Math.floor((lo+hi)/2)
@@ -111,42 +111,44 @@ export function Editor({
           </div>
         ))}
       </div>
-      {highlighted && <pre className="g-source-mark" aria-hidden="true" style={{transform:'translate('+(-horizontal)+'px,'+(-offset)+'px)'}}>{input.slice(0,highlighted[0])}<mark>{input.slice(...highlighted)}</mark></pre>}
-      <textarea
-        ref={area}
-        value={input}
-        onChange={(e) => change(e.target.value)}
-        onCompositionStart={() => { if (!busy) compose(true) }}
-        onCompositionEnd={() => { if (!busy) compose(false) }}
-        onKeyDown={handle}
-        aria-describedby="cast-status"
-        aria-invalid={!!issue && issue.code !== 'TIMEOUT'}
-        aria-keyshortcuts="Control+Enter Meta+Enter"
-        onSelect={current}
-        onKeyUp={current}
-        onClick={current}
-        onScroll={(e) => {scroll(e.currentTarget.scrollTop);pan(e.currentTarget.scrollLeft)}}
-        onMouseMove={over}
-        onMouseLeave={()=>link.mark(-1)}
-        aria-label="Spell Editor"
-        spellCheck={false}
-        autoComplete="off"
-        wrap="off"
-        aria-readonly={busy}
-        onBeforeInput={e => { if (busy) e.preventDefault() }}
-        maxLength={5000}
-        onDragOver={(e) => {
-          e.preventDefault()
-          mark(at(e.clientY))
-        }}
-        onDragLeave={() => mark(-1)}
-        onDrop={(e) => {
-          e.preventDefault()
-          mark(-1)
-          insert(e.dataTransfer.getData('text/plain') as Word, at(e.clientY))
-        }}
-        placeholder="Write a spell or type SQL"
-      />
+      <div className="g-code-viewport">
+        {highlighted && <pre className="g-source-mark" aria-hidden="true" style={{transform:'translate('+(-horizontal)+'px,'+(-offset)+'px)'}}>{input.slice(0,highlighted[0])}<mark>{input.slice(...highlighted)}</mark></pre>}
+        <textarea
+          ref={area}
+          value={input}
+          onChange={(e) => change(e.target.value)}
+          onCompositionStart={() => { if (!busy) compose(true) }}
+          onCompositionEnd={() => { if (!busy) compose(false) }}
+          onKeyDown={handle}
+          aria-describedby="cast-status"
+          aria-invalid={!!issue && issue.code !== 'TIMEOUT'}
+          aria-keyshortcuts="Control+Enter Meta+Enter"
+          onSelect={current}
+          onKeyUp={current}
+          onClick={current}
+          onScroll={(e) => {scroll(e.currentTarget.scrollTop);pan(e.currentTarget.scrollLeft)}}
+          onMouseMove={over}
+          onMouseLeave={()=>link.mark(-1)}
+          aria-label="Spell Editor"
+          spellCheck={false}
+          autoComplete="off"
+          wrap="off"
+          aria-readonly={busy}
+          onBeforeInput={e => { if (busy) e.preventDefault() }}
+          maxLength={5000}
+          onDragOver={(e) => {
+            e.preventDefault()
+            mark(at(e.clientY))
+          }}
+          onDragLeave={() => mark(-1)}
+          onDrop={(e) => {
+            e.preventDefault()
+            mark(-1)
+            insert(e.dataTransfer.getData('text/plain') as Word, at(e.clientY))
+          }}
+          placeholder="Write a spell or type SQL"
+        />
+      </div>
     </div>
     <Circle link={link} primary={compiled.primary}/>
     </div>
@@ -304,7 +306,7 @@ export function Diagnostics({
               Preview · {value.affected} / {value.total} rows affected. No changes made.
             </p>
           )}
-          {issue && (code === 'UNKNOWN_IDENTIFIER' && detail !== feedback[code] ?
+          {issue && code !== 'QUERY_TIMEOUT' && (code === 'UNKNOWN_IDENTIFIER' && detail !== feedback[code] ?
             <details><summary>Technical details</summary><p>{issue.message}</p></details> :
             <p>{issue.message}</p>)}
           {issue?.code === 'RANGE' && value && value.affected === undefined &&
