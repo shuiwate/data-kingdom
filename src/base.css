@@ -1,0 +1,12 @@
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, pre, figure, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+body { background: #081427; -webkit-font-smoothing: antialiased; }
+main { flex: 1; }
+h1, h2, h3 { line-height: 1.25; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

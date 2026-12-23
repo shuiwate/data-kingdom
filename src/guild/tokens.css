@@ -1,0 +1,208 @@
+.guild {
+  /* 颜料与底材 */
+  --g-vellum: #F3E6C9;
+  --g-parchment: #E5CFA5;
+  --g-iron-ink: #281F1C;
+  --g-umber: #49372B;
+  --g-walnut: #241C19;
+  --g-leather: #45291F;
+  --g-foil: #D4AF62;
+  --g-foil-ink: #69491E;
+  --g-vermilion: #8C3025;
+  --g-ultramarine: #274C79;
+  --g-verdigris: #216557;
+  --g-bone: #F4F1DF;
+  --g-charcoal: #171817;
+  --g-candle: #F6CC88;
+  --g-brass: #B58A4C;
+  --g-wax: #802B2C;
+
+  /* 界面角色 */
+  --g-page: #14191F;
+  --g-card: #202932;
+  --g-paper: var(--g-vellum);
+  --g-on-paper: var(--g-iron-ink);
+  --g-note: var(--g-umber);
+  --g-board: #101820;
+  --g-line: #263544;
+  --g-on-dark: var(--g-bone);
+  --g-muted: #BBC9CE;
+  --g-rule: #8295A3;
+  --g-keyword: #AACCEE;
+  --g-literal: #F1CF93;
+  --g-string: #B4DECA;
+  --g-primary: var(--g-foil);
+  --g-primary-hover: #E6C77E;
+  --g-primary-down: #BE9651;
+  --g-on-primary: var(--g-charcoal);
+  --g-normal: var(--g-leather);
+  --g-on-normal: var(--g-bone);
+  --g-secondary: var(--g-ultramarine);
+  --g-focus-paper: #194C78;
+  --g-focus-dark: #FFE2A0;
+  --g-error: #FFB4A4;
+  --g-error-bg: #412428;
+  --g-diff-add: #193C35;
+  --g-diff-del: #46272B;
+  --g-diff-change: #413321;
+
+  /* 深底用亮字，纸底用深墨 */
+  --g-ok: #A7DEBC;
+  --g-ok-ink: #185343;
+  --g-warn: #F1CB82;
+  --g-warn-ink: #694314;
+  --g-block: #FFB4A4;
+  --g-block-ink: var(--g-vermilion);
+  --g-seal: #D5C4E3;
+  --g-seal-ink: #49344F;
+
+  /* 六咒的主色、亮色、暗色和局部光晕 */
+  --g-select: #426DA1;
+  --g-select-light: #AFD0F2;
+  --g-select-dark: #203B60;
+  --g-select-glow: #8FB6E338;
+  --g-insert: #387D69;
+  --g-insert-light: #A8DFBF;
+  --g-insert-dark: #1C4539;
+  --g-insert-glow: #85C9A338;
+  --g-update: #AF6C2E;
+  --g-update-light: #F4BF83;
+  --g-update-dark: #68380F;
+  --g-update-glow: #E9A35C33;
+  --g-delete: #C6C5B9;
+  --g-delete-light: #F3F1E6;
+  --g-delete-dark: #414A50;
+  --g-delete-glow: #ECE8D928;
+  --g-create: #C69D43;
+  --g-create-light: #F4DB89;
+  --g-create-dark: #604419;
+  --g-create-glow: #E9C86D38;
+  --g-drop: #58435F;
+  --g-drop-light: #D8C6E3;
+  --g-drop-dark: #302437;
+  --g-drop-glow: #B19DBA29;
+
+  /* 字体与尺寸 */
+  --g-serif: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  --g-latin: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --g-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --g-mono: "Cascadia Mono", Consolas, Menlo, "Liberation Mono", "Noto Sans Mono", "Droid Sans Mono", monospace;
+  --g-body-size: 1rem;
+  --g-code-size: 1.0625rem;
+  --g-code-row: 2.25rem;
+  --g-s1: 4px;
+  --g-s2: 8px;
+  --g-s3: 12px;
+  --g-s4: 16px;
+  --g-s6: 24px;
+  --g-s8: 32px;
+  --g-radius-plate: 4px;
+  --g-radius-page: 8px;
+  --g-shadow: 0 6px 18px rgb(12 10 8 / 23%);
+  --g-inset: inset 0 1px 0 rgb(255 240 201 / 24%), inset 0 -2px 0 rgb(26 12 8 / 36%);
+  --g-fiber: .035;
+  --g-grain: .055;
+  --g-stain: .045;
+  --g-spark-count: 12;
+  --g-hover: 120ms;
+  --g-focus: 0ms;
+  --g-panel: 200ms;
+  --g-turn: 320ms;
+  --g-trace: 360ms;
+  --g-cast: 840ms;
+  --g-recoil: 180ms;
+  --g-reward: 660ms;
+  --g-out: cubic-bezier(.16, 1, .3, 1);
+  --g-in-out: cubic-bezier(.45, 0, .2, 1);
+
+  /* 设计系统第 1 节新增项，时间按路线图 D01。 */
+  --g-elevated: #283643;
+  --g-rule-paper: var(--g-foil-ink);
+  --g-on-ghost: var(--g-muted);
+  --g-normal-hover: #59382A;
+  --g-normal-down: #342018;
+  --g-disabled-bg: var(--g-card);
+  --g-disabled-fg: var(--g-muted);
+  --g-danger: var(--g-block);
+  --g-danger-hover: #983739;
+  --g-danger-down: #621E24;
+  --g-font-display: 700 4.5rem/1.18 var(--g-serif);
+  --g-font-chapter: 700 2.5rem/1.28 var(--g-serif);
+  --g-font-section: 700 1.75rem/1.35 var(--g-serif);
+  --g-font-card: 700 1.375rem/1.4 var(--g-serif);
+  --g-font-body: 400 1.0625rem/1.75 var(--g-sans);
+  --g-font-note: 400 .875rem/1.6 var(--g-sans);
+  --g-font-control: 600 1rem/1.5 var(--g-sans);
+  --g-font-code: 400 var(--g-code-size)/var(--g-code-row) var(--g-mono);
+  --g-font-number: 600 1rem/1.5 var(--g-mono);
+  --g-s0: 0px;
+  --g-s5: 20px;
+  --g-s10: 40px;
+  --g-s12: 48px;
+  --g-radius-cell: 2px;
+  --g-radius-round: 50%;
+  --g-border-hair: 1px solid;
+  --g-border-action: 2px solid;
+  --g-border-slot: 2px dashed;
+  --g-border-tab: 3px solid;
+  --g-focus-width: 3px;
+  --g-focus-offset: 3px;
+  --g-active-glow: var(--g-select-glow);
+  --g-glow: 0 0 12px 0 var(--g-active-glow);
+  --g-scrim: rgb(10 12 17 / 60%);
+  --g-z-base: 0;
+  --g-z-mark: 1;
+  --g-z-sticky: 10;
+  --g-z-hud: 20;
+  --g-z-fx: 30;
+  --g-z-popover: 40;
+  --g-z-toast: 50;
+  --g-z-scrim: 60;
+  --g-z-dialog: 70;
+  --g-z-tip: 80;
+  --g-press: 80ms;
+  --g-charge: 240ms;
+  --g-toast-time: 3200ms;
+  --g-ease-linear: linear;
+}
+@media (max-width: 47.5rem) {
+  .guild {
+    --g-font-display: 700 2.625rem/1.18 var(--g-serif);
+    --g-font-chapter: 700 1.875rem/1.28 var(--g-serif);
+    --g-font-section: 700 1.4375rem/1.35 var(--g-serif);
+    --g-font-card: 700 1.125rem/1.4 var(--g-serif);
+    --g-font-body: 400 var(--g-body-size)/1.75 var(--g-sans);
+    --g-code-size: 1rem;
+    --g-fiber: .02;
+    --g-grain: 0;
+    --g-stain: 0;
+    --g-spark-count: 4;
+  }
+}
+/* 系统偏好在 React 挂载前即生效。应用内减动同样保留提示的阅读时间。 */
+.guild.g-quiet {
+  --g-hover: 0ms;
+  --g-press: 0ms;
+  --g-panel: 0ms;
+  --g-turn: 0ms;
+  --g-trace: 0ms;
+  --g-charge: 0ms;
+  --g-cast: 0ms;
+  --g-recoil: 0ms;
+  --g-reward: 0ms;
+  --g-spark-count: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guild {
+    --g-hover: 0ms;
+    --g-press: 0ms;
+    --g-panel: 0ms;
+    --g-turn: 0ms;
+    --g-trace: 0ms;
+    --g-charge: 0ms;
+    --g-cast: 0ms;
+    --g-recoil: 0ms;
+    --g-reward: 0ms;
+    --g-spark-count: 0;
+  }
+}

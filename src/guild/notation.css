@@ -1,0 +1,114 @@
+.g-script { display:grid; grid-template-columns:minmax(0,1fr) 176px; align-items:start }
+.g-circle { text-align:center; color:var(--g-muted); padding:8px; min-width:0 }
+.g-orbit { display:block; width:100%; max-width:160px; margin:auto; color:var(--g-rule) }
+.g-orbit g { cursor:pointer; color:var(--g-rule) }
+.g-orbit [data-state="Ready"], .g-orbit [data-state="Verified"] { color:var(--g-ok) }
+.g-orbit [data-state="Sealed"] { color:var(--g-seal) }
+.g-orbit :is([data-state="Unsafe"],[data-state="Fix needed"]) { color:var(--g-error) }
+.g-orbit [data-state="Checking"] { color:var(--g-muted); opacity:.65 }
+.g-orbit g.linked { color:var(--g-focus-dark) }
+.g-orbit [data-state="Optional"] {cursor:default}
+.g-circle .g-slot-toggle, .g-slot-list button {font:var(--g-font-note);width:100%;overflow-wrap:anywhere}
+.g-slot-list {list-style:none;padding:0;margin:0; text-align:left}
+.g-slot-list li {border-top:1px solid var(--g-rule)}
+.g-slot-list button {text-align:left;}
+.g-slot-toggle { color:var(--g-keyword); border-bottom:1px solid var(--g-rule); }
+.g-orbit [data-state="Missing"] {color:var(--g-warn)}
+.g-seal-dialog .g-circle {color:var(--g-on-paper);background:var(--g-board);border-radius:8px;display:flex;align-items:center;flex-wrap:wrap;padding:4px 12px;color:var(--g-on-dark)}
+.g-seal-dialog .g-circle .g-orbit {width:88px}
+.g-seal-dialog .g-slot-toggle {width:60%}
+.g-seal-dialog .g-slot-list {width:100%}
+.g-textbox {min-width:0}
+.guild .g-source-mark, .guild .g-textbox textarea {
+  margin:0; padding:12px 16px 12px 62px; border:0; font:var(--g-font-code);
+  font-variant-ligatures:none; letter-spacing:0; tab-size:2; white-space:pre;
+}
+.guild .g-source-mark {
+  position:absolute; top:0; left:0; pointer-events:none; color:transparent; overflow:visible;
+  width:max-content; background:transparent; box-shadow:none;
+}
+.g-source-mark mark { background:#729dd22e; color:transparent; border-bottom:2px solid var(--g-keyword) }
+.g-textbox .g-chain {width:68px;opacity:.32}
+.guild .g-mirror { background:var(--g-board); padding:8px 0; }
+.guild .g-mirror pre {
+  margin:0; padding:6px 16px; background:none; border:none; font:var(--g-font-code);
+  white-space:pre; overflow:auto; color:var(--g-on-dark); user-select:text;
+}
+.g-mirror [role=button] {cursor:text;user-select:text;padding-block:6px;border-radius:2px}
+.g-mirror [role=button].current {background:var(--g-line);box-shadow:inset 3px 0 var(--g-primary);text-decoration:underline;text-underline-offset:5px}
+.g-mirror [role=button].related {background:var(--g-elevated)}
+.guild .g-mirror b {color:var(--g-keyword)}
+.guild .g-mirror .string {color:var(--g-string)}
+.guild .g-mirror .literal {color:var(--g-literal)}
+.g-ghost { display:block; width:fit-content; border:var(--g-border-slot) var(--g-rule);padding:0 8px;color:var(--g-on-ghost);user-select:none;font:var(--g-font-note);line-height:34px}
+.guild .g-mirror .g-template-link, .guild .g-diff-nav button, .g-copied {color:var(--g-warn);padding-inline:12px;font:var(--g-font-note);text-decoration:underline}
+.g-grid [aria-current=true] { outline:3px solid var(--g-focus-dark);outline-offset:-3px;scroll-margin:44px 0}
+.g-diff-nav {display:flex;flex-wrap:wrap}
+.g-hints button svg {flex:none}
+.g-hints button {text-align:center}
+.g-results .g-diff-nav+div {margin-top:0}
+@media(max-width:900px){
+  .g-script {grid-template-columns:minmax(0,1fr) 144px}
+}
+@media(max-width:760px) {
+  .guild .g-source-mark, .guild .g-textbox textarea {padding-left:44px}
+  .g-script {display:block;position:relative}
+  .g-script .g-circle {padding:0 12px;text-align:left}
+  .g-script .g-slot-toggle {text-align:left}
+  .g-script .g-orbit {display:none;width:128px}
+  .g-circle:has(.g-slot-list) .g-orbit {display:block}
+  .g-slot-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:4px}
+  .guild .g-mirror pre {padding-inline:10px}
+}
+@media(max-width:360px) {
+ .guild .g-trial-wrap .g-echo .g-bar {gap:3px;}
+}
+@media(forced-colors:active) {
+  .g-source-mark mark {forced-color-adjust:none;color:transparent;background:transparent; border-color:Highlight}
+  .guild .g-source-mark {forced-color-adjust:none;color:transparent}
+  .g-grid [aria-current=true], .g-grid .diff {outline:2px dashed Highlight}
+  .g-orbit g {stroke:CanvasText}
+}
+.g-performing {display:flex;align-items:center;gap:10px;color:var(--g-primary-hover);font:var(--g-font-control)}
+.g-burst {position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);border:2px solid var(--tint);border-radius:50%;display:grid;place-items:center;width:72px;height:72px;background:var(--g-board);pointer-events:none}
+.g-burst i {position:absolute;left:50%;top:50%;height:5px;width:5px;border-radius:50%;background:var(--tint)}
+.g-arrival {display:grid;gap:8px;background:var(--g-card);color:var(--g-primary-hover);padding:12px;position:absolute;inset:12px;align-content:center}
+.guild:not(.g-lite,.g-quiet) [data-phase=chant] .g-orbit {animation:g-charge var(--g-charge) var(--g-out)}
+.guild:not(.g-lite,.g-quiet) [data-phase=release] .g-burst {animation:g-flare 250ms var(--g-out)}
+.guild:not(.g-lite,.g-quiet) .g-burst i {animation:g-dust 250ms var(--g-out)}
+.guild:not(.g-lite,.g-quiet) [data-phase=hit] .g-portrait {animation:g-impact 90ms var(--g-out)}
+.guild:not(.g-lite,.g-quiet) [data-phase=drain] .g-enemy progress {transform-origin:left;animation:g-drain 100ms linear forwards}
+.guild:not(.g-lite,.g-quiet) [data-phase=blocked] .g-enemy {animation:g-brace var(--g-recoil) var(--g-out)}
+.guild:not(.g-lite,.g-quiet) [data-phase=timeout] .g-orbit {animation:g-fade 120ms var(--g-out)}
+.guild:not(.g-lite,.g-quiet) [data-phase=scroll] .g-arrival {animation:g-unfold var(--g-panel) var(--g-out)}
+.guild:not(.g-lite,.g-quiet) .g-chain {animation:g-unfold 240ms var(--g-out)}
+.guild:not(.g-lite,.g-quiet) .g-lint.bad {animation:g-unfold 120ms var(--g-out)}
+.guild .g-seal input {transition:border-color 120ms}
+@keyframes g-unfold {from{opacity:.4;transform:translateY(4px)}}
+@keyframes g-brace {from{border-color:var(--g-error)}}
+@keyframes g-charge {from{opacity:.45;transform:scale(.92)}}
+@keyframes g-flare {from{opacity:.2;transform:translate(-50%,-50%) scale(.6)}}
+@keyframes g-dust {from{transform:rotate(var(--angle)) translateX(24px)}to{transform:rotate(var(--angle)) translateX(68px);opacity:0}}
+@keyframes g-impact {50%{transform:scale(.96)}}
+@keyframes g-drain {to{transform:scaleX(0)}}
+@keyframes g-fade {to{opacity:.4}}
+.guild .g-quest .g-hints button {gap:2px}
+.guild .g-quest .g-hints small {font:var(--g-font-note)}
+.guild .g-row-cards button>span {min-width:0;overflow-wrap:anywhere}
+.guild .g-row-cards .g-rune {min-width:22px}
+.guild .g-hint-row {flex-wrap:wrap}
+.guild .g-trial-wrap .g-echo .g-bar .g-tray-tab {display:none}
+.guild .g-trial-wrap .g-desk .g-echo {min-width:0}
+@media(max-width:760px){
+  .guild .g-trial-wrap .g-echo .g-bar .g-tray-tab {display:flex}
+  .guild .g-trial-wrap .g-performing {justify-content:space-around;font:var(--g-font-note);gap:6px}
+  .guild .g-trial-wrap .g-performing button {min-width:62px!important;flex:0 1 auto;padding:0 10px;font-size:14px}
+  .guild .g-trial-wrap .g-bar {padding-inline:10px}
+  .guild .g-quest .g-hints button {flex-direction:column}
+  .guild .g-quest .g-hints svg {display:none}
+  .guild .g-enemy {grid-template-columns:auto minmax(0,1fr)}
+  .guild .g-enemy .g-portrait {width:42px}
+  .guild .g-enemy .g-arrival {display:flex;inset:2px;padding:2px;align-items:center;justify-content:center;font-size:14px}
+  .g-burst {top:50%;width:48px;height:48px}
+  .guild .g-title .g-start {max-width:100%}
+}

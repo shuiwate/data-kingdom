@@ -1,0 +1,103 @@
+.guild *, .guild *::before, .guild *::after, .guild::before, .guild::after {
+  filter:none!important; backdrop-filter:none!important;
+}
+.guild:not(.g-cover)::before {background:radial-gradient(ellipse at top,#243548,var(--g-page) 86%)}
+.guild:not(.g-cover)::after {background:none}
+.guild .g-sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.guild .g-paper {
+  color:var(--g-on-paper);
+  background:linear-gradient(90deg,var(--g-parchment),transparent 5%,transparent 95%,var(--g-parchment)),var(--g-paper);
+  border-color:var(--g-rule-paper);
+}
+.guild:not(.g-simple,.g-lite) .g-paper::before{
+  content:'';position:absolute;inset:1px;pointer-events:none;
+  background:url('/guild/compact/fibre.svg');opacity:var(--g-fiber);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,10px 10px,10px calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 10px,10px 10px)
+}
+.guild .g-rune {color:var(--rune);display:inline-grid;place-items:center}
+.guild .g-paper .g-rune {color:var(--rune-dark);background:var(--g-paper)}
+.guild .g-paper :is(.g-skills,.g-toc) .g-rune,
+.guild .g-collector .g-rune {color:var(--rune);background:var(--g-board)}
+.guild .g-rune svg {display:block}
+.guild .g-bookspread {gap:3px}
+.guild .g-bookspread h1 {font:var(--g-font-chapter)}
+.guild .g-collector {
+  min-height:auto; aspect-ratio:2/3; height:auto; width:min(100%,18.75rem);
+  border-radius:var(--g-radius-page); gap:12px; animation:none; overflow-wrap:anywhere;
+  color:var(--g-on-dark);background:linear-gradient(155deg,var(--g-elevated),#102032)
+}
+.guild .g-collector strong {font:var(--g-font-card);color:var(--g-primary-hover)}
+.guild .g-collector code {white-space:pre-wrap;font:var(--g-font-number);color:var(--g-keyword)}
+.guild .g-collector small {color:var(--g-on-dark);font:var(--g-font-note)}
+.guild .g-collector.turning {animation:g-turn var(--g-turn) var(--g-in-out)}
+@keyframes g-turn {0%,100%{transform:perspective(900px) rotateY(0)}49%{transform:perspective(900px) rotateY(88deg)}51%{transform:perspective(900px) rotateY(-88deg)}}
+.g-browse, .g-study-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.guild .g-browse {width:min(100%,288px);font:var(--g-font-note);color:var(--g-note)}
+.guild .g-browse button, .guild .g-study-row a {font:var(--g-font-control);text-decoration:underline;color:var(--g-on-paper);display:flex;align-items:center}
+.guild .g-skills {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guild .g-skills a {min-width:0;flex-wrap:wrap;font:var(--g-font-control);padding:10px}
+.guild .g-skills small {font:var(--g-font-note);color:var(--g-note)}
+.guild .g-skills small:last-child {width:100%}
+.guild .g-bookspread .g-paper {min-width:0;overflow-wrap:anywhere}
+.guild .g-toc button {min-width:0;}
+.guild :is(button,a){transition-duration:var(--g-hover)}
+.guild :is(button,a):active {transition-duration:var(--g-press)}
+.guild :is(button,a):disabled {opacity:1}
+.guild .g-modal .g-paper label {min-height:44px;cursor:pointer}
+.guild .g-modal .g-paper input[type=range] {width:48%}
+.guild .g-modal select {max-width:100%;background:var(--g-paper);color:var(--g-on-paper);font:var(--g-font-control)}
+.guild .g-modal .g-paper {max-width:100%}
+.guild.g-simple .g-paper,.guild.g-lite .g-paper {background:var(--g-paper)}
+.guild .g-paper :is(.g-level,.g-fine,.g-meta,.g-flourish,.g-schema small,.g-hints small,.g-schema span,.g-hint-row,.g-saved) {color:var(--g-note)}
+.guild .g-paper .g-stars {color:var(--g-rule-paper)}
+.guild .g-paper .g-stars .earned {color:var(--g-primary);stroke:var(--g-rule-paper)}
+.guild .g-tags code {color:var(--g-note)}
+.guild .g-profile .g-medals > div {opacity:1;color:var(--g-note)}
+.guild .g-brand:focus-visible {outline-color:var(--g-focus-dark)}
+.guild .g-container {min-width:0}
+.guild:not(.g-atmosphere) :is(.g-stage,.g-title,.g-chapters,.g-emblem,.g-scene) {animation:none}
+.guild.g-lite *, .guild.g-lite *::before, .guild.g-lite *::after {animation:none!important;transition:none!important}
+.guild .g-modal.g-reward {animation:none}
+.guild .g-chart-mini {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font:var(--g-font-note);margin:10px auto;max-width:280px}
+.g-chart-mini span {border:1px dashed var(--g-rule-paper);border-radius:4px}
+.g-chart-mini .won {color:var(--g-on-dark);background:var(--g-ok-ink)}
+.g-chart-mini .here {background:var(--g-normal);color:var(--g-on-dark);outline:2px solid var(--g-rule-paper);outline-offset:1px}
+@media(max-width:1000px) {
+  .guild {--quill:var(--g-serif)}
+  .guild .g-hud {gap:8px}
+  .guild .g-tools {gap:6px}
+}
+@media(max-width:760px), (max-width:1000px) and (max-height:480px){
+  .guild:not(.g-simple) .g-portrait {display:block;background:var(--guard) center / cover no-repeat}
+  .g-portrait-0 {--guard:url('/guild/compact/guard-0.webp')}
+  .g-portrait-1 {--guard:url('/guild/compact/guard-1.webp')}
+  .g-portrait-2 {--guard:url('/guild/compact/guard-2.webp')}
+  .g-portrait-3 {--guard:url('/guild/compact/guard-3.webp')}
+  .guild .g-portrait {background-position:center}
+  .guild .g-scene {display:none}
+}
+@media(max-width:760px){
+  .guild .g-reading {width:calc(100% - 32px);min-width:0}
+  .guild .g-bookspread {grid-template-columns:minmax(0,1fr);border-width:4px}
+  .guild .g-bookspread .g-paper {padding:22px 16px}
+  .guild .g-collector {width:min(100%,288px);gap:8px;padding:20px 16px;aspect-ratio:auto;min-height:408px}
+  .guild .g-toc button {flex-wrap:wrap;min-width:98px}
+  .guild .g-skills {grid-template-columns:minmax(0,1fr)}
+  .guild .g-hud .g-brand {min-width:44px}
+  .guild .g-hud nav a {font-size:14px;gap:4px;padding:0 4px}
+  .guild .g-reward .g-stars {margin:18px auto 10px}
+}
+@media(max-width:359px){
+  .guild .g-hud .g-brand span,.guild .g-hud nav a svg {display:none}
+  .guild .g-hud {padding-inline:10px}
+  .guild .g-collector {font-size:14px}
+  .guild .g-tools {gap:3px}
+  .guild .g-tags {flex-wrap:wrap}
+}
+@media (forced-colors:active) {
+  .guild .g-title h1,.guild .g-rune,.guild .g-stars svg,.guild .g-node {color:CanvasText;background:Canvas;text-shadow:none}
+  .guild .g-node.chosen, .guild :focus-visible {outline:3px solid Highlight!important}
+  .guild :is(button,a,select) {border:1px solid ButtonText}
+  .guild [aria-pressed=true] {border-bottom:3px double Highlight}
+  .guild .g-chapters,.guild .g-portrait {display:none!important}
+}

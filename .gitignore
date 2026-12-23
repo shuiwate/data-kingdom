@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+tmp/
+outputs/

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="g-board-title">
+<title id="g-board-title">数据王国 · 纸页、观测台、六主咒与风险印记样张</title>
+<defs>
+  <symbol id="g-corner" viewBox="0 0 64 64">
+    <g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+      <path d="M4 60V4H60M11 52V11H52M3 36 36 3M4 23 23 4M12 41Q44 41 41 12M17 32Q21 18 31 17Q23 25 17 32Z"/>
+      <path d="M4 54Q24 39 26 54Q25 61 18 56Q15 51 21 52M54 4Q39 24 54 26Q61 25 56 18Q51 15 52 21"/>
+      <path d="m10 10 8 2-6 6zM24 35Q25 24 37 23Q33 31 24 35Z" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="g-divider" viewBox="0 0 160 20">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M2 10H63L71 5 80 10 89 5 97 10H158M26 14H54M106 14H134M65 10 71 15 80 10 89 15 95 10"/>
+      <path fill="currentColor" d="m80 2 3 8-3 8-3-8zM10 7l3 3-3 3-3-3zM150 7l3 3-3 3-3-3z"/>
+    </g>
+  </symbol>
+  <symbol id="g-medallion" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="23" stroke-dasharray="1 3"/>
+      <path d="m32 1 4 5-4 5-4-5zM32 63l4-5-4-5-4 5zM1 32l5-4 5 4-5 4zM63 32l-5-4-5 4 5 4z" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="g-select" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16Q16 1 29 16Q16 31 3 16Z"/><circle cx="16" cy="16" r="5"/><path d="M16 3v5m0 16v5M21 11 27 5M24 5H27V8"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></g>
+  </symbol>
+  <symbol id="g-insert" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 26V13Q6 6 16 3Q26 6 26 13V26M3 26H29M16 25V13m-5 5 5-5 5 5"/><path d="M11 24Q6 18 11 13M21 24Q26 18 21 13"/></g>
+  </symbol>
+  <symbol id="g-update" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 27 11 20 16 21Q27 17 28 4Q16 3 11 13L11 20M10 21 22 11M17 6V11M20 18H25M13 27H27M5 6H11M8 3V9"/></g>
+  </symbol>
+  <symbol id="g-delete" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 9H16M4 14H12M4 19H9M10 22 21 9 28 15 18 27H15ZM14 17 22 23M9 27H25"/><path stroke-dasharray="1 3" d="M4 24H8M18 5H28"/></g>
+  </symbol>
+  <symbol id="g-create" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 26 16 8 26 26M9 20H23M4 16Q16 27 28 16M16 3V5M10 27H22"/><circle cx="16" cy="7" r="3"/><path d="M5 24 6 28 9 25M23 25 26 28 27 24"/></g>
+  </symbol>
+  <symbol id="g-drop" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4A12.5 12.5 0 0 0 5 22L9 20M20 28A12.5 12.5 0 0 0 27 10L23 12M16 9C15 12 11 15 11 18A5 5 0 0 0 21 18C21 15 17 12 16 9ZM7 26 10 26M22 6H25"/></g>
+  </symbol>
+  <symbol id="g-wax" viewBox="0 0 48 48">
+    <path fill="currentColor" d="M22 3Q26 0 32 5L39 7Q44 10 43 17L46 23Q48 29 42 33L39 40Q35 44 29 43L23 46Q18 47 14 42L7 39Q3 37 5 31L2 24Q1 17 6 14L9 8Q11 4 16 5Z"/>
+    <circle cx="24" cy="24" r="16.75" fill="none" stroke="#160F0F" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M8 22A16 16 0 0 1 30 9" stroke="#FFE4AF" stroke-opacity=".65" fill="none" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="g-chain" viewBox="0 0 32 16">
+    <g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+      <rect x="1" y="3" width="12" height="10" rx="5"/><rect x="19" y="3" width="12" height="10" rx="5"/><path d="M9 8h14"/>
+    </g>
+  </symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24">
+    <g stroke="currentColor" fill="none" stroke-width="2"><path d="M7 10V7a5 5 0 0 1 10 0V10M12 14V18"/><rect x="4" y="10" width="16" height="11" rx="2"/></g>
+  </symbol>
+  <symbol id="g-warning" viewBox="0 0 24 24">
+    <path d="M12 3 22 21H2ZM12 9V14M12 17V17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="g-check" viewBox="0 0 24 24">
+    <path d="M3 13 9 19 21 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-astrolabe" viewBox="0 0 160 160">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="70" pathLength="360" stroke-dasharray="1 5" stroke-width="5"/>
+      <circle cx="80" cy="80" r="64"/><circle cx="80" cy="80" r="41"/><circle cx="80" cy="80" r="11"/>
+      <path d="m80 16 55.43 96H24.57ZM80 144 24.57 48H135.43ZM80 7V153M7 80H153M36 36 124 124M36 124 124 36"/>
+    </g>
+  </symbol>
+  <symbol id="g-arc" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="64" pathLength="360" stroke-dasharray="41 319" transform="rotate(-88 80 80)" stroke="currentColor" stroke-width="5" fill="none"/>
+  </symbol>
+</defs>
+<g id="g-specimen">
+  <rect width="1200" height="800" fill="#45291F"/>
+  <rect x="13" y="13" width="1174" height="774" fill="none" stroke="#D4AF62"/>
+  <rect x="24" y="24" width="1152" height="752" fill="#F3E6C9"/>
+  <rect x="37" y="37" width="1126" height="726" fill="none" stroke="#B58A4C"/>
+  <g transform="translate(33 33) scale(1 1)"><use href="#g-corner" x="0" y="0" width="64" height="64" color="#69491E"/></g>
+  <g transform="translate(1167 33) scale(-1 1)"><use href="#g-corner" x="0" y="0" width="64" height="64" color="#69491E"/></g>
+  <g transform="translate(33 767) scale(1 -1)"><use href="#g-corner" x="0" y="0" width="64" height="64" color="#69491E"/></g>
+  <g transform="translate(1167 767) scale(-1 -1)"><use href="#g-corner" x="0" y="0" width="64" height="64" color="#69491E"/></g>
+  <text x="104" y="90" font-size="40" font-weight="700" fill="#281F1C" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">数据王国</text>
+  <text x="291" y="87" font-size="21" font-weight="700" fill="#8C3025" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">美术设定 · 材质与符号</text>
+  <use href="#g-divider" x="522" y="68" width="168" height="21" color="#69491E"/>
+  <text x="1090" y="86" font-size="17" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="end">SQL 冒险者公会　 /　 视觉样张  01</text>
+  <rect x="74" y="122" width="374" height="243" fill="#E5CFA5" stroke="#69491E"/>
+  <path d="M112 122V365" stroke="#8C3025" stroke-opacity=".45"/>
+  <text x="136" y="164" font-size="18" font-weight="700" fill="#8C3025" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">晨光村　·　试炼 01</text>
+  <text x="134" y="211" font-size="34" font-weight="700" fill="#281F1C" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">失落的名册</text>
+  <text x="134" y="253" font-size="19" font-weight="400" fill="#281F1C" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">从村民表中找回所有姓名。</text>
+  <text x="134" y="285" font-size="19" font-weight="400" fill="#281F1C" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">只返回 name 一列。</text>
+  <text x="134" y="339" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">表名</text><text x="182" y="339" font-size="19" font-weight="700" fill="#274C79" font-family='Consolas,monospace' text-anchor="start">villagers</text>
+  <use href="#g-wax" x="367" y="303" width="47" height="47" color="#802B2C"/><use href="#g-select" x="378" y="314" width="25" height="25" color="#F4F1DF"/>
+  <rect x="470" y="122" width="656" height="243" fill="#101820" stroke="#69491E"/>
+  <rect x="477" y="129" width="642" height="229" fill="none" stroke="#B58A4C"/>
+  <text x="507" y="170" font-size="24" font-weight="700" fill="#D4AF62" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">真言镜</text><text x="1079" y="168" font-size="16" font-weight="400" fill="#BBC9CE" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="end">两枚咒印已就绪</text>
+  <rect x="505" y="191" width="350" height="42" fill="#263544"/>
+  <text x="521" y="220" font-size="18" font-weight="400" fill="#BBC9CE" font-family='Consolas,monospace' text-anchor="start">1</text><text x="570" y="220" font-size="23" font-weight="700" fill="#AACCEE" font-family='Consolas,monospace' text-anchor="start">SELECT</text><text x="664" y="220" font-size="23" font-weight="400" fill="#F4F1DF" font-family='Consolas,monospace' text-anchor="start">name</text>
+  <text x="521" y="264" font-size="18" font-weight="400" fill="#BBC9CE" font-family='Consolas,monospace' text-anchor="start">2</text><text x="570" y="264" font-size="23" font-weight="700" fill="#AACCEE" font-family='Consolas,monospace' text-anchor="start">FROM</text><text x="640" y="264" font-size="23" font-weight="400" fill="#F4F1DF" font-family='Consolas,monospace' text-anchor="start">villagers;</text>
+  <use href="#g-check" x="510" y="302" width="24" height="24" color="#A7DEBC"/><text x="547" y="322" font-size="17" font-weight="400" fill="#A7DEBC" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">语法通过　·　可试咒</text>
+  <g transform="translate(927 184)">
+    <use href="#g-astrolabe" x="0" y="0" width="144" height="144" color="#8295A3"/>
+    <path d="M72 72 102 27 80 76 42 117Z" fill="#D4AF62"/>
+    <use href="#g-arc" x="0" y="0" width="144" height="144" color="#AFD0F2"/>
+    <g transform="rotate(45 72 72)"><use href="#g-arc" x="0" y="0" width="144" height="144" color="#AFD0F2"/></g>
+  </g>
+  <text x="77" y="414" font-size="23" font-weight="700" fill="#8C3025" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">六主咒</text><text x="177" y="413" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">用轮廓辨认动作，用亮线指示当前咒印。</text>
+  <g transform="translate(74 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#426DA1"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#AFD0F2"/><use href="#g-select" x="65" y="31" width="36" height="36" color="#AFD0F2"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">探测咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#AFD0F2" font-family='Consolas,monospace' text-anchor="middle">SELECT</text>
+  </g>
+  <g transform="translate(251 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#387D69"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#A8DFBF"/><use href="#g-insert" x="65" y="31" width="36" height="36" color="#A8DFBF"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">召唤咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#A8DFBF" font-family='Consolas,monospace' text-anchor="middle">INSERT</text>
+  </g>
+  <g transform="translate(428 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#AF6C2E"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#F4BF83"/><use href="#g-update" x="65" y="31" width="36" height="36" color="#F4BF83"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">改造咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#F4BF83" font-family='Consolas,monospace' text-anchor="middle">UPDATE</text>
+  </g>
+  <g transform="translate(605 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#C6C5B9"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#F3F1E6"/><use href="#g-delete" x="65" y="31" width="36" height="36" color="#F3F1E6"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">净化咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#F3F1E6" font-family='Consolas,monospace' text-anchor="middle">DELETE</text>
+  </g>
+  <g transform="translate(782 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#C69D43"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#F4DB89"/><use href="#g-create" x="65" y="31" width="36" height="36" color="#F4DB89"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">创造咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#F4DB89" font-family='Consolas,monospace' text-anchor="middle">CREATE</text>
+  </g>
+  <g transform="translate(959 436)">
+    <rect width="166" height="155" rx="4" fill="#202932"/>
+    <rect x="1" y="1" width="164" height="5" fill="#58435F"/>
+    <use href="#g-medallion" x="47" y="13" width="72" height="72" color="#D8C6E3"/><use href="#g-drop" x="65" y="31" width="36" height="36" color="#D8C6E3"/>
+    <text x="83" y="110" font-size="21" font-weight="700" fill="#F4F1DF" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="middle">消解咒</text>
+    <text x="83" y="137" font-size="18" font-weight="700" fill="#D8C6E3" font-family='Consolas,monospace' text-anchor="middle">DROP</text>
+  </g>
+  <text x="77" y="641" font-size="23" font-weight="700" fill="#8C3025" font-family='"Songti SC",STSong,SimSun,serif' text-anchor="start">风险印记</text><text x="198" y="640" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">同色也能通过印形、文字与边线判断下一步。</text>
+  <g transform="translate(92 665)">
+    <circle cx="27" cy="27" r="22" fill="#185343"/>
+    <use href="#g-check" x="14" y="14" width="26" height="26" color="#F4F1DF"/>
+    <text x="67" y="23" font-size="18" font-weight="700" fill="#185343" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">通过</text>
+    <text x="67" y="49" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">查看结果</text>
+  </g>
+  <g transform="translate(346 665)">
+    <circle cx="27" cy="27" r="22" fill="#694314"/>
+    <use href="#g-warning" x="14" y="14" width="26" height="26" color="#F4F1DF"/>
+    <text x="67" y="23" font-size="18" font-weight="700" fill="#694314" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">警戒</text>
+    <text x="67" y="49" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">可执行，先核对</text>
+  </g>
+  <g transform="translate(600 665)">
+    <use href="#g-wax" x="0" y="0" width="54" height="54" color="#802B2C"/>
+    <use href="#g-chain" x="10" y="18" width="34" height="18" color="#F4F1DF"/>
+    <text x="67" y="23" font-size="18" font-weight="700" fill="#802B2C" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">失衡禁咒</text>
+    <text x="67" y="49" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">已拦截，补条件</text>
+  </g>
+  <g transform="translate(854 665)">
+    <use href="#g-wax" x="0" y="0" width="54" height="54" color="#49344F"/>
+    <use href="#g-lock" x="14" y="14" width="26" height="26" color="#F4F1DF"/>
+    <text x="67" y="23" font-size="18" font-weight="700" fill="#49344F" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">封印禁咒</text>
+    <text x="67" y="49" font-size="16" font-weight="400" fill="#49372B" font-family='"Microsoft YaHei","PingFang SC",sans-serif' text-anchor="start">上锁，须完成核对</text>
+  </g>
+</g>
+</svg>

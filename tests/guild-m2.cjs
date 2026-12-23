@@ -1,0 +1,226 @@
+// Development checks run in fresh Chrome contexts, with every asset served from the M2 build.
+const {chromium} = require('playwright')
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const root = path.resolve('tmp/guild-m2-final-dist/dist')
+const out = path.resolve('outputs/guild-m2')
+const shots = path.join(out,'screenshots')
+fs.mkdirSync(shots,{recursive:true})
+const base = 'https://m2.test/'
+const issues = []
+const checks = []
+const localEngine = new Set()
+const key = 'data-kingdom.v1'
+const button = (p,name) => p.getByRole('button',{name,exact:true})
+const editor = p => p.locator('textarea')
+const ready = p => p.locator('.g-actions .g-gold[aria-disabled=false]').waitFor()
+const shot = async(p,name) => {
+  await p.evaluate(() => document.fonts.ready)
+  await p.screenshot({path:path.join(shots,name+'.png'),animations:'disabled'})
+}
+async function open(browser,width,height,route='#/guild') {
+  const p = await browser.newPage({viewport:{width,height},hasTouch:width<800,reducedMotion:width===1440?'no-preference':'reduce'})
+  p.setDefaultTimeout(6500)
+  p.on('pageerror',e=>issues.push(e.message))
+  p.on('console',msg=>{if(['error','warning'].includes(msg.type()))issues.push(msg.text())})
+  await p.route('**/*',route=>{
+    const u = new URL(route.request().url())
+    const file = path.resolve(root, '.'+(u.pathname==='/'?'/index.html':u.pathname))
+    if (u.origin+'/'!==base || !file.startsWith(root+path.sep) || !fs.existsSync(file)) {
+      issues.push(u.href)
+      return route.abort()
+    }
+    if (/sql\.worker-.*\.js$|\.wasm$/.test(file)) localEngine.add(path.basename(file))
+    return route.fulfill({path:file,contentType:file.endsWith('.wasm')?'application/wasm':undefined})
+  })
+  await p.goto(base+route)
+  return p
+}
+
+const save = p => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key)
+const first = '【Reveal】name\n【Trace】villagers'
+const starter = first.replace('name', '*')
+async function write(p, input) {
+  await editor(p).fill(input)
+  await ready(p)
+}
+
+async function journey(browser, width, height) {
+  const p = await open(browser, width, height)
+  const mobile = width <= 760
+  const capture = [1440,360].includes(width)
+  const layout = async () => {
+    const metrics = await p.evaluate(()=>{
+      const actions = document.querySelector('.g-actions')
+      return [document.documentElement.scrollWidth - innerWidth, actions.getBoundingClientRect().bottom]
+    })
+    assert.ok(metrics[0] <= 0, width + ' horizontal overflow')
+    if (mobile) assert.ok(metrics[1] <= height, width + ' clipped actions')
+  }
+  await button(p,'Open the Grimoire').click()
+  await button(p,'Skip prologue').click()
+  await p.locator('.chosen[data-node="0"]').waitFor()
+  assert.equal(p.url(),base+'#/guild/map/1')
+  assert.equal(await p.locator('.sealed').count(),11)
+  await button(p,'Enter trial').click()
+  await ready(p)
+  assert.equal(p.url(),base+'#/guild/trial/1')
+  assert.equal(await editor(p).inputValue(),starter)
+  assert.equal(await p.locator('.g-orbit [data-state=Ready]').count(),2)
+  assert.equal(await p.locator('.g-mirror pre').textContent(),'SELECT *\nFROM villagers')
+  assert.match(await p.locator('#cast-status').innerText(),/Caution/)
+  await layout()
+  if (mobile) {
+    const sizes = await p.locator('.g-actions button').evaluateAll(buttons=>buttons.map(b=>[b.offsetWidth,b.offsetHeight]))
+    assert.deepEqual(sizes,Array(2).fill([Math.round((width-36)/2),48]))
+    await button(p,'Hints').click()
+    await p.locator('.g-hints button').first().waitFor()
+    await button(p,'Hints').click()
+    await p.locator('.g-quest summary').click()
+    await p.locator('.g-schema').waitFor()
+    await p.locator('.g-quest summary').click()
+    await button(p,'Cards').click()
+    await p.locator('.g-row-cards').waitFor()
+    await button(p,'Mirror').click()
+  }
+  if (capture) await shot(p,'01-workbench-'+width)
+  await button(p,'Test').click()
+  await p.locator('.g-results').waitFor()
+  assert.match(await p.locator('.g-results').innerText(),/Test run · Unscored/)
+  assert.equal(await p.locator('.g-grid tbody tr').count(),5)
+  assert.equal(await p.locator('.g-grid thead th').count(),4)
+  assert.equal(await p.locator('.g-comparison').count(),0)
+  assert.equal((await save(p)).drafts[0]?.fails ?? 0,0)
+  assert.equal((await save(p)).best[0],0)
+  if (mobile) await p.waitForFunction(()=>document.querySelector('.g-results').getBoundingClientRect().top<innerHeight-64)
+  if (capture) await shot(p,'02-test-'+width)
+
+  await button(p,'Cast').click()
+  await p.locator('.g-comparison').waitFor()
+  assert.equal(await p.locator('th.diff').count(),3)
+  assert.match(await p.locator('.g-results').innerText(),/Extra columns: id, role, rank/)
+  assert.equal((await save(p)).drafts[0].fails,1)
+  assert.equal((await save(p)).best[0],0)
+  await layout()
+  if (capture) await shot(p,'03-difference-'+width)
+  await button(p,'Back to editor').click()
+  assert.equal(await p.locator('textarea:focus').count(),1)
+  await write(p,first)
+  assert.equal(await p.locator('.g-mirror pre').textContent(),'SELECT name\nFROM villagers')
+  assert.doesNotMatch(await p.locator('#cast-status').innerText(),/Caution/)
+  await button(p,'Test').click()
+  await p.getByRole('table',{name:/Actual result, 5 rows, 1 column/}).waitFor()
+  assert.equal((await save(p)).best[0],0)
+  if (width===1024) await editor(p).press('Control+Enter')
+  else await button(p,'Cast').click()
+  await p.locator('.g-reward').waitFor()
+  assert.match(await p.locator('#reward-summary').innerText(),/Best 3\/3 · XP \+60/)
+  assert.equal((await save(p)).stats.SELECT.passes,1)
+  if (capture) await shot(p,'04-reward-'+width)
+  await button(p,'Continue').click()
+  await p.locator('.chosen[data-node="1"]').waitFor()
+  assert.equal(p.url(),base+'#/guild/map/2')
+  await p.reload()
+  await p.locator('.chosen[data-node="1"]').waitFor()
+  assert.equal(await p.locator('.g-node.done').count(),1)
+  assert.equal(await p.locator('.sealed').count(),10)
+  const state = await save(p)
+  assert.equal(state.best[0],3)
+  assert.equal(state.best[1],0)
+  assert.equal(state.drafts[0].input,first)
+  assert.equal(state.drafts[0].fails,1)
+  if (capture) await shot(p,'05-reload-'+width)
+  await p.context().close()
+  checks.push({width,height,trial:1,stars:3,xp:60,next:2,failedCasts:1})
+  console.log('Passed home to restored map',width,height)
+}
+
+async function evidence(browser) {
+  const p = await open(browser,1440,900,'#/guild/trial/1')
+  await ready(p)
+  for (const [sql, title, evidence] of [
+    ['SELECT name FROM village','Unknown Source','“village”'],
+    ['SELECT names FROM villagers','Unknown Inscription','“names”'],
+    ['SELECT name, FROM villagers','Broken Spell','parse'],
+    ['【Missing】name FROM villagers','Unknown Spell','brackets'],
+    ['【Reveal】name;','Lost Source','requires FROM'],
+  ]) {
+    await editor(p).fill(sql)
+    await button(p,'Find issue').click()
+    const panel = p.locator('.g-diagnostics .g-problem')
+    assert.ok((await panel.innerText()).includes(title),sql)
+    assert.ok((await panel.innerText()).includes(evidence),sql)
+    assert.ok(await panel.locator('p').count()>=3)
+    assert.equal((await save(p)).drafts[0].fails,0)
+    if (title==='Unknown Inscription') await shot(p,'06-insights')
+  }
+  await button(p,'Mirror').click()
+  await p.locator('.g-ghost').waitFor()
+  await button(p,'Insights').click()
+  await button(p,'Preview slot').click()
+  await button(p,'Insert slot').click()
+  assert.match(await editor(p).inputValue(),/【Trace】 ;$/)
+  await button(p,'Undo slot').click()
+  assert.equal(await editor(p).inputValue(),'【Reveal】name;')
+  await button(p,'Mirror').click()
+  await write(p,'【Reveal】name【Trace】villagers【Ward】rank >= 3【Order】rank DESC')
+  assert.equal(await p.locator('.g-orbit [data-state=Ready]').count(),4)
+  assert.equal(await p.locator('.g-mirror pre').textContent(),'SELECT name FROM villagers WHERE rank >= 3 ORDER BY rank DESC')
+  await button(p,'Cast').click()
+  await p.locator('.g-comparison').waitFor()
+  assert.match(await p.locator('.g-results').innerText(),/Missing rows: 2/)
+  assert.equal(await p.locator('tr[data-difference="Missing"]').count(),2)
+  await write(p,"SELECT NULL, '', 'NULL' FROM villagers LIMIT 1")
+  await button(p,'Test').click()
+  await p.locator('.g-grid').waitFor()
+  assert.deepEqual(await p.locator('tbody td').allTextContents(),['NULL',"''","'NULL'"])
+  await write(p,'SELECT a.name FROM villagers a, villagers b, villagers c, villagers d LIMIT 201')
+  await button(p,'Cast').click()
+  await p.locator('[data-explanation="RESULT_LIMIT"]').waitFor()
+  assert.match(await p.locator('.g-problem').innerText(),/Too Many Rows/)
+  assert.equal((await save(p)).drafts[0].fails,1)
+  await button(p,'Reset').click()
+  await button(p,'Reset this trial').click()
+  await ready(p)
+  assert.equal(await editor(p).inputValue(),starter)
+  assert.equal((await save(p)).drafts[0].fails,0)
+  await write(p,'SELECT name FROM villagers ORDER BY rank DESC')
+  await button(p,'Cast').click()
+  await p.locator('.g-reward').waitFor()
+  await button(p,'Replay trial').click()
+  await ready(p)
+  assert.equal((await save(p)).best[0],3)
+  assert.equal(await editor(p).inputValue(),starter)
+  await p.context().close()
+  checks.push({diagnostics:5,slotUndo:true,arcs:4,missingRows:2,limit:200,replay:true})
+  console.log('Passed diagnostics, missing slot, evidence, row limit, reset and replay')
+}
+
+async function run(browser) {
+  try {
+    for (const [w,h] of [[1440,900],[1024,768],[320,640],[360,800],[390,844],[430,932],[667,375]]) {
+      await journey(browser,w,h)
+    }
+    await evidence(browser)
+    assert.ok([...localEngine].some(f=>f.endsWith('.wasm')))
+    assert.ok([...localEngine].some(f=>f.startsWith('sql.worker-')))
+    assert.deepEqual(issues,[])
+  } catch(error) {
+    issues.push(String(error))
+    for (const context of browser.contexts()) for (const p of context.pages()) {
+      console.error(p.url(),(await p.locator('body').innerText()).slice(-470))
+      await shot(p,'debug')
+    }
+    throw error
+  } finally {
+    fs.writeFileSync(path.join(out,'checks.json'),JSON.stringify({
+      browser:browser.version(),localEngine:[...localEngine],checks,issues,
+    },null,2))
+  }
+}
+async function main() {
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try {await run(browser)} finally {await browser.close()}
+}
+main().catch(error=>{console.error(error);process.exitCode=1})
