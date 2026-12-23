@@ -22,8 +22,16 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version-file: '.node-version'
           package-manager-cache: false
+      - name: Match the project npm version
+        shell: pwsh
+        run: |
+          $manager = (Get-Content -Raw package.json | ConvertFrom-Json).packageManager
+          if ($manager -cnotmatch '^npm@\d+\.\d+\.\d+$') { throw 'Expected an exact npm version' }
+          if ("npm@$(npm --version)" -ne $manager) {
+            npm install --global $manager --no-audit --no-fund
+          }
       - name: Run locked install, quality checks, tests and isolated build
         env:
           BASE_SHA: ${{ github.event.before || github.event.pull_request.base.sha }}

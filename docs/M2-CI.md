@@ -4,7 +4,13 @@
 
 ## 运行与触发
 
-使用 Node 24、npm 11、Git 和已安装的 Chrome。克隆后运行 `npm ci` 和 `npm run hooks:install`，后者只设置本仓库的 core.hooksPath。安装前如已有自定义 hooksPath，先合并钩子。命令从项目根目录执行。
+使用 Node 24.13.0、npm 11.6.2、Git 和已安装的 Chrome。克隆后运行 `npm ci` 和 `npm run hooks:install`，后者只设置本仓库的 core.hooksPath。安装前如已有自定义 hooksPath，先合并钩子。命令从项目根目录执行。
+
+### 构建一致性
+
+- Node 以 `.node-version` 为准，npm 以 `package.json` 的 `packageManager` 为准。Actions 和本地共用版本检查。依赖由 `package-lock.json` 和 `npm ci` 固定。升级时一起复核工具版本与构建摘要。
+- `.gitattributes` 指定文本检出为 LF，图片和字体按二进制处理。旧工作树即便 Git 显示干净，也可能残留 CRLF。先保全本地改动，再将相同提交克隆到新目录，用 `git ls-files --eol` 核对。无需修改全局 Git 配置。网页构建、离线构建和 CI 均在执行前检查输入字节。
+- 推送和完整检查分别在本轮的 `site/`、`repeat/` 构建两次。两个目录的相对路径和文件 SHA-256 必须逐项相等。两份清单保留为 `build.sha256`、`rebuild.sha256`。浏览器只测第一份。相同提交跨环境复核时，比较 `summary.json` 中的 sha、node、npm、platform、arch、lock、manifestSha256 及完整清单。构建不一致时保留现场并停止验收。
 
 | 时机 | 入口 | 检查 |
 | --- | --- | --- |
@@ -24,10 +30,10 @@
 | 3 | `npm test`、`node scripts/check-unit.mjs <vitest.json>` | src 下 comparison 4、compiler 10、diagnosis 5、judge 4、routes 12、storage 21、trace 31、contracts 8。按相对文件名和完整用例名核对 scripts/m2-tests.json，拒绝缺失、重复、跳过、失败或目录外结果。允许新增。测试重命名必须评审映射 |
 | 4 | `npm run test:guild` | Vite 加载真实模块，sql.js 数据库验证 12 关、编译、判题、试运行、危险写入限制、隔离、备份和计分 |
 | 5 | `node tests/guild-design.mjs` | 在上述引擎回归后核对 154 个设计变量、145 个值、37 个图形和 18 组对比度 |
-| 6 | `npm run build -- --outDir <本轮site>` | 类型与 Vite 生产构建，逐文件记录 SHA-256 |
+| 6 | `npm run build -- --outDir <本轮目录>` | 类型与 Vite 生产构建，两次独立输出并核对逐文件 SHA-256 |
 | 7 | `node tests/guild-<套件>.cjs` | 由 CI 指定 GUILD_DIST 与各自的 GUILD_OUTPUT。不要使用默认输出复测历史交付 |
 
-- m2 覆盖 7 种视口、首关错误和修正、Worker/WASM、补槽、重置、复练、奖励、刷新和解锁。
+- m2 覆盖 7 种视口、首关错误和修正、Worker/WASM、补槽、重置、复练、奖励、刷新和解锁。另测 UI-01 桌面与窄屏长行、选区、多行对齐和结果，以及 UX-02 递归与 JOIN 真实超时、草稿、失败计数和重试。
 - m0、m1 覆盖入口、路由、按钮、损坏存档、序章、星图、旧进度、图片降级和布局。
 - p0 覆盖 Q01–Q10，含关卡巡检、结果差异、竞态、存档、键盘和触控。
 - p1 不传过滤参数，覆盖 Q11–Q15 和性能采样，含布局、教学、动画时序、开场音乐、静音、降级和压力测试。采样数据需人工对照目标设备；自动音频断言不能证明真机听感。
