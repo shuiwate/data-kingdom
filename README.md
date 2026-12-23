@@ -1,8 +1,16 @@
 # Data Kingdom
 
-An English SQL adventure with 12 trials, a Star Map, a Grimoire and a Journal. This directory is a complete Vite project. It can be copied and run on its own.
+**[Play Data Kingdom in your browser](https://shuiwate.github.io/data-kingdom/)**
 
-Use Node.js 24 and npm 11. Run `npm ci`, then `npm run dev` and open [Data Kingdom](http://127.0.0.1:5173/). The game opens at `#/guild`. Existing links such as `#/guild/map/1` and `#/guild/trial/1` still work.
+Learn SQL by casting spells across 12 trials. Follow the Star Map, look up spells in the Grimoire and review your progress in the Journal. No installation or account is required.
+
+For your first spell, open the Grimoire and enter **The Lost Roster**. Choose **Test** to preview the village roster. Replace `*` with `name`, then choose **Cast**.
+
+Progress is saved in this browser under `data-kingdom.v1`. The public site, a local preview and the offline file each have separate saves.
+
+## Local development
+
+Use Node.js 24 and npm 11. Run `npm ci`, then `npm run dev`. Open the local address printed by Vite. The game opens at `#/guild`. Direct links such as `#/guild/map/1` and `#/guild/trial/1` also work.
 
 | Command | Result |
 | --- | --- |
@@ -12,9 +20,13 @@ Use Node.js 24 and npm 11. Run `npm ci`, then `npm run dev` and open [Data Kingd
 | `npm test` | Run the game unit tests |
 | `npm run check:m0` | Check types, lint, design tokens, glyphs and all 12 trial answers |
 
-Deploy all files in `dist/` together. The browser runs sql.js in a worker and creates a fresh practice database for each trial. No backend is required. For a quick file-based launch, use the offline HTML instead of opening `dist/index.html` directly.
+## Hosting and offline play
 
-Progress stays in the browser under `data-kingdom.v1`. Keep the same browser, profile, host and port to continue an existing game. For offline play, keep the HTML at its original path. File storage depends on browser policy.
+GitHub Pages serves the static files at the root of the `gh-pages` branch. Updating `dev/m2` runs CI independently. To publish an approved build, keep all generated files together with their relative paths and include an empty `.nojekyll` file.
+
+The browser runs sql.js in a worker and creates a fresh practice database for each trial. No backend is required. To play offline, run `npm run build:offline` and open the generated HTML file. Keep the file in the same location to help preserve progress.
+
+## Browser checks
 
 The design specifications in `docs/` are fixtures for the visual checks. Install Chrome to run the browser checks. The project lockfile includes Playwright for browser tests and sharp for exporting existing game art. Run `npm run test:m0:browser` after `npm run check:m0` and `npm run test:m1:browser` after `npm run build`.
 
